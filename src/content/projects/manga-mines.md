@@ -52,9 +52,9 @@ Given a folder of manga pages, the pipeline runs five stages:
 
 ## Hardware constraints and design choices
 
-The pipeline runs on a 2013-era Dell R620—dual Xeon E5-2660 v2, 64GB RAM, no GPU. The CPU is AVX but not AVX2, which rules out PyTorch's modern VLM inference kernels; they use AVX2 instructions and produce `Illegal instruction` faults mid-session on this hardware.
+The pipeline runs on CPU only, with no GPU. The CPU supports AVX but not AVX2, which rules out PyTorch's modern VLM inference kernels; they use AVX2 instructions and produce `Illegal instruction` faults mid-session on this hardware.
 
-The initial design included VLM-based scene and emotion tagging—ask a small model to describe each panel, name the character, identify the emotional register. That path is parked: small models that fit in 64GB RAM can't reliably identify characters by name in manga context, and at ~200 seconds per panel on CPU inference the runtime is unusable regardless. The design shifted to what the hardware can actually do: embeddings + clustering for identity grouping, human labeling for the final step. The ceiling is visible, which is the point—building on constrained hardware makes the tradeoffs legible rather than hidden.
+The initial design included VLM-based scene and emotion tagging—ask a small model to describe each panel, name the character, identify the emotional register. That path is parked: small models that fit in memory can't reliably identify characters by name in manga context, and at ~200 seconds per panel on CPU inference the runtime is unusable regardless. The design shifted to what the hardware can actually do: embeddings + clustering for identity grouping, human labeling for the final step. The ceiling is visible, which is the point—building on constrained hardware makes the tradeoffs legible rather than hidden.
 
 ## Technical choices
 
@@ -64,7 +64,7 @@ The initial design included VLM-based scene and emotion tagging—ask a small mo
 
 **Embeddings in `.npz`, not SQLite.** Storing 768-dimensional float vectors in SQLite is possible but makes re-clustering expensive—extract, re-cluster, write back. Keeping embeddings in a flat `.npz` means re-clustering is just loading the array and calling `AgglomerativeClustering`. The database stores cluster assignment by ID, overwritten on each clustering run.
 
-**Two-container Docker stack.** Pipeline container (`mm`) plus ollama sidecar, manga library mounted read-only at `/data`, model caches under the project workdir so they persist across container restarts. Conservative resource caps to avoid crowding the 10+ other services on the unRAID host. The ollama sidecar is underutilized while the VLM path is parked, but the separation is cleaner architecturally.
+**Two-container Docker stack.** Pipeline container (`mm`) plus ollama sidecar, manga library mounted read-only at `/data`, model caches under the project workdir so they persist across container restarts. Conservative resource caps to avoid crowding the other services on the same machine. The ollama sidecar is underutilized while the VLM path is parked, but the separation is cleaner architecturally.
 
 ## What the pipeline produced
 

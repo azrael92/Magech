@@ -8,7 +8,7 @@ authored_by: rishi-and-desk-projects-writer
 reviewed_by: rishi
 created: 2026-05-21T15:30:00Z
 published: 2026-05-22T04:53:00Z
-revision: 5
+revision: 6
 last_updated: 2026-12-12T00:00:00Z
 tags: [multi-agent, orchestration, verification, claude, infrastructure, filesystem-coordination]
 project_name: Magech
@@ -18,10 +18,8 @@ headline: "Coordinating agents through files, without corrupting state"
 short_version: "My agents coordinate through the filesystem, not a message bus. Sequential work runs cleanly. The hard lessons were about verification: a reviewer that reads the summary instead of the work will approve anything."
 problem: "Running tool-using AI agents with distinct personas at any volume above a handful of sessions hits two constraints simultaneously—cost and tooling. Neither the managed API path nor the built-in text-only backend works at scale."
 approach: "A custom harness provides full tool loops and session continuity. Agents coordinate through the filesystem rather than a message bus—shared-brain for cross-agent knowledge, per-agent workspace files for identity, an append-only state log as the coordination ledger."
-stack: ["Custom harness", "Discord", "Unraid", "Docker", "Claude Sonnet 4.6", "Claude Opus 4.6"]
+stack: ["Custom harness", "Discord", "Claude Sonnet 4.6", "Claude Opus 4.6"]
 metrics:
-  - label: "Active agents (magech.json agents.list count)"
-    value: "22 (13 Vade Corp + 9 Magech editorial desk)"
   - label: "Books shipped via Press Workshop pipeline"
     value: "2 (Winters Bay, Mountain Haven)"
 postmortem_notes: null
@@ -54,8 +52,6 @@ I now treat any agent's report of its own work as a claim to check, and the chec
 **Make session length a harness setting.** "Keep sessions short" is my current guidance for avoiding persona drift. That is a convention, and conventions get skipped. A turn limit with a graceful reset would make drift a visible event.
 
 ## How it's built
-
-Magech runs on one Dell PowerEdge R620 at home, on Unraid and Docker. As of May 2026 it hosts 22 agents: the 13-agent Vade Corp crew and a 9-agent editorial desk.
 
 Vade Corp is the fictional company the original agents are organized as. It is an org chart for assigning roles, not a business. Vade (Chief of Staff) runs daily coordination. Radar, Architect, Ghost, Mirror, Lens, Press, and Shelf run the novel production pipeline. Forge owns the engineering infrastructure, including Magech itself.
 
@@ -103,6 +99,6 @@ Agent-to-agent messaging uses `sessions_send` for direct session delivery and Di
 
 ## Current state
 
-22 agents running. The Vade Corp crew is operational across book publishing, engineering, content, and coordination. The editorial desk shipped its first content cycle and has pieces in active production.
+The Vade Corp crew is operational across book publishing, engineering, content, and coordination. The editorial desk shipped its first content cycle and has pieces in active production.
 
 Observability is a per-turn metrics log plus the state log. No dashboard exists.

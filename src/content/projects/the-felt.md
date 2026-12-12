@@ -112,7 +112,7 @@ A "good-decision streak" counter in the header tracks consecutive non-blunder li
 | Storage | SQLite via aiosqlite | One file, zero config, async-friendly, plenty for single-user trainer |
 | LLM coach polish | Anthropic SDK (Opus for explanations, Haiku for opponent table-talk) | Deterministic math first; LLM polishes prose only |
 | Cards UI | Inline SVG with felt-gradient defs | Card rendering ships with the page; no PNG sprites to load |
-| Hosting | Cloudflare Tunnel → R620 → Docker | Reuses OpenClaw's homelab; free tier handles the load |
+| Hosting | Cloudflare Tunnel → Docker | Self-hosted; free tier handles the load |
 
 ## What it can't do yet
 
