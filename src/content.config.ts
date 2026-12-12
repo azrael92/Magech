@@ -37,6 +37,8 @@ const projects = defineCollection({
     project_name: z.string(),
     project_status: z.enum(['active', 'shipped', 'dormant', 'postmortem']),
     tagline: z.string().max(140),
+    headline: z.string().optional(),      // page H1; falls back to project_name
+    short_version: z.string().optional(), // boxed summary under the H1
     problem: z.string(),
     approach: z.string(),
     stack: z.array(z.string()),

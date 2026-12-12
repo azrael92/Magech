@@ -4,31 +4,33 @@ import BaseLayout from './BaseLayout.astro';
 interface Props {
   title: string;
   deck?: string;
+  shortVersion?: string | null;
+  byline?: string | null;
   meta?: string[]; // pre-formatted strings to join with separators
-  activeSection?: 'overview' | 'negative-space' | 'projects' | null;
+  activeSection?: 'negative-space' | 'projects' | null;
   opensWith?: 'drop_cap' | 'image' | 'pullquote';
   authoredBy?: string;
   reviewedBy?: string | null;
   embedUrl?: string | null;
   embedNote?: string | null;
 }
-const { title, deck, meta = [], activeSection = null, opensWith, authoredBy, reviewedBy, embedUrl, embedNote } = Astro.props;
+const { title, deck, shortVersion = null, byline = null, meta = [], activeSection = null, opensWith, authoredBy, reviewedBy, embedUrl, embedNote } = Astro.props;
 const brandify = (name: string) => name.replace('MESH', '<span class="brand-accent">MESH</span>');
 const bodyClass = opensWith === 'drop_cap' ? 'essay-body drop-cap' : 'essay-body';
 const displayAuthor = (name: string) => {
   const map: Record<string, string> = {
-    'rishi': 'R.S.',
+    'rishi': 'Rishi Samani',
     'desk-projects-writer': 'Magech desk',
-    'rishi-and-desk-projects-writer': 'R.S. + Magech desk',
-    'rishi-and-desk-overview-writer': 'R.S. + Magech desk',
-    'rishi-and-negative-space-agent-v1': 'R.S. + Magech desk',
+    'rishi-and-desk-projects-writer': 'Rishi Samani + Magech desk',
+    'rishi-and-desk-overview-writer': 'Rishi Samani + Magech desk',
+    'rishi-and-negative-space-agent-v1': 'Rishi Samani + Magech desk',
   };
   return map[name] ?? name;
 };
-const displayReviewer = (name: string) => name === 'rishi' ? 'R.S.' : name;
+const displayReviewer = (name: string) => name === 'rishi' ? 'Rishi Samani' : name;
 const isVideo = embedUrl ? /\.(webm|mp4|ogg)$/i.test(embedUrl) : false;
 ---
-<BaseLayout title={`${title} · Magech`} activeSection={activeSection}>
+<BaseLayout title={`${title} · Magech`} description={deck} activeSection={activeSection}>
   <section class="essay">
     <article class="essay-inner">
       {meta.length > 0 && (
@@ -42,7 +44,15 @@ const isVideo = embedUrl ? /\.(webm|mp4|ogg)$/i.test(embedUrl) : false;
         </div>
       )}
       <h1 class="essay-title" set:html={brandify(title)} />
-      {deck && <p class="essay-deck">{deck}</p>}
+      {byline && <span class="essay-byline">{byline}</span>}
+      {shortVersion ? (
+        <div class="short-version">
+          <span class="label label--amber">The short version</span>
+          <p>{shortVersion}</p>
+        </div>
+      ) : deck ? (
+        <p class="essay-deck">{deck}</p>
+      ) : null}
       {embedUrl ? (
         <div class="project-embed">
           {embedNote && <p class="project-embed-note">{embedNote}</p>}
@@ -55,12 +65,12 @@ const isVideo = embedUrl ? /\.(webm|mp4|ogg)$/i.test(embedUrl) : false;
                 muted
                 autoplay
                 playsinline
-                style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;background:#0a0908;display:block;"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;background:#07080C;display:block;"
               />
             ) : (
               <iframe
                 src={embedUrl}
-                title={`${title} — live demo`}
+                title={`${title} live demo`}
                 allow="fullscreen"
               />
             )}
@@ -75,15 +85,16 @@ const isVideo = embedUrl ? /\.(webm|mp4|ogg)$/i.test(embedUrl) : false;
         <slot />
       </div>
       {(authoredBy || reviewedBy) && (
-        <hr />
-      )}
-      {(authoredBy || reviewedBy) && (
-        <div class="essay-meta" style="margin: 0;">
-          {authoredBy && <span>Authored by {displayAuthor(authoredBy)}</span>}
+        <div class="essay-meta" style="margin: 3rem 0 0; color: var(--fog);">
+          {authoredBy && <span>Written by {displayAuthor(authoredBy)}</span>}
           {authoredBy && reviewedBy && <span class="sep">·</span>}
           {reviewedBy && <span>Reviewed by {displayReviewer(reviewedBy)}</span>}
         </div>
       )}
+      <div class="essay-foot">
+        <a href="/#work">← All work</a>
+        <a href="/about/">About the author →</a>
+      </div>
     </article>
   </section>
 </BaseLayout>

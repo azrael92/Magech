@@ -14,6 +14,8 @@ tags: [multi-agent, orchestration, verification, claude, infrastructure, filesys
 project_name: Magech
 project_status: active
 tagline: "A custom agent harness coordinated through files, not a message bus. What held up, what hung, and what I'd build first next time."
+headline: "Coordinating agents through files, without corrupting state"
+short_version: "My agents coordinate through the filesystem, not a message bus. Sequential work runs cleanly. The hard lessons were about verification: a reviewer that reads the summary instead of the work will approve anything."
 problem: "Running tool-using AI agents with distinct personas at any volume above a handful of sessions hits two constraints simultaneously—cost and tooling. Neither the managed API path nor the built-in text-only backend works at scale."
 approach: "A custom harness provides full tool loops and session continuity. Agents coordinate through the filesystem rather than a message bus—shared-brain for cross-agent knowledge, per-agent workspace files for identity, an append-only state log as the coordination ledger."
 stack: ["Custom harness", "Discord", "Unraid", "Docker", "Claude Sonnet 4.6", "Claude Opus 4.6"]

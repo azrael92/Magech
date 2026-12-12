@@ -12,14 +12,15 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await project.render();
-const meta = [
-  `Project · ${project.data.project_status}`,
-  project.data.stack.length ? project.data.stack.slice(0, 3).join(' · ') : null,
-  project.data.published ? `Published ${project.data.published.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}` : null,
-].filter(Boolean) as string[];
+const meta = [project.data.project_name, 'Write-up'];
+const byline = project.data.published
+  ? `Rishi Samani · ${project.data.published.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`
+  : 'Rishi Samani';
 ---
 <ArticleLayout
-  title={project.data.project_name}
+  title={project.data.headline ?? project.data.project_name}
+  shortVersion={project.data.short_version}
+  byline={byline}
   deck={project.data.tagline}
   meta={meta}
   activeSection="projects"

@@ -1,241 +1,93 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SealFull from '../components/SealFull.astro';
 import { getCollection } from 'astro:content';
 
 const projects = (await getCollection('projects', ({ data }) => data.status === 'published'))
   .sort((a, b) => a.data.sort_order - b.data.sort_order);
-
-const aboutPieces = (await getCollection('about', ({ data }) => data.status === 'published' && data.piece === 'whoami'));
-const whoami = aboutPieces[0] ?? null;
-const WhoamiContent = whoami ? (await whoami.render()).Content : null;
-
-// Visual config per project — update when a new project ships
-const visuals: Record<string, { gradient: string; accent: string; glyph: string; mediaType: 'cards' | 'typewriter' | 'video' | 'scanlines' | 'dragon' }> = {
-  'the-felt':       { gradient: 'linear-gradient(145deg, #0d3520 0%, #1a5c32 55%, #0a2a18 100%)', accent: '#2d8a50', glyph: '♠', mediaType: 'cards' },
-  'press-workshop': { gradient: 'linear-gradient(145deg, #2c1a06 0%, #4a2e10 55%, #1a0f03 100%)', accent: '#c8812a', glyph: '✦', mediaType: 'typewriter' },
-  'streammesh':     { gradient: 'linear-gradient(145deg, #071528 0%, #0f2545 55%, #040e1e 100%)', accent: '#2a6aad', glyph: '⧉', mediaType: 'video' },
-  'manga-mines':    { gradient: 'linear-gradient(145deg, #151515 0%, #282828 50%, #1a0508 100%)', accent: '#c41c1c', glyph: '◈', mediaType: 'scanlines' },
-  'magech':         { gradient: 'linear-gradient(145deg, #1a1005 0%, #2d1e08 55%, #110b02 100%)', accent: '#c8912a', glyph: '⬡', mediaType: 'dragon' },
-};
-function vis(slug: string) {
-  return visuals[slug] ?? { gradient: 'linear-gradient(145deg, #1a1a1a 0%, #2a2a2a 100%)', accent: '#7a6cb0', glyph: '◆', mediaType: 'cards' as const };
-}
-const brandify = (name: string) => name.replace('MESH', '<span class="brand-accent">MESH</span>');
+const featured = ['magech', 'press-workshop'];
+const smaller = projects.filter((p) => !featured.includes(p.slug));
+const platform = '/projects/magech/';
+const press = '/projects/press-workshop/';
 ---
-<BaseLayout>
-  <!-- Hero tagline -->
-  <section class="hero hero--slim">
-    <div class="hero-inner">
-      <p class="hero-eyebrow">Rishi's Magech Atelier</p>
-      <p class="hero-tagline hero-tagline--lead">Where I test what LLMs can actually do in real workflows, and write up what breaks.</p>
-      <p class="hero-tagline hero-tagline--second">Every technology is <span class="accent">magic</span> until we get used to it. Magech is a workshop for tinkering with tech and AI without taking the magic for granted.</p>
+<BaseLayout activeSection="work">
+  <section class="home-hero wrap">
+    <div class="home-hero-text">
+      <span class="label label--violet">Rishi Samani · Product manager, former engineer</span>
+      <h1>Magic is just tech no one has built yet. Here's what I've tried, and what broke.</h1>
+      <p class="home-hero-sub">I ship ML products for a living. Magech is my workshop outside the day job, mostly agent systems I build to see what the models can really do.</p>
+      <div class="btn-row">
+        <a href={platform} class="btn btn--primary">Read the platform write-up</a>
+        <a href="/about/" class="btn">About me</a>
+      </div>
     </div>
+    <div class="home-hero-seal"><SealFull size={360} /></div>
   </section>
 
-  <!-- Auto-rotating project spotlight banner -->
-  <section class="spotlight" aria-label="Project spotlight" dir="ltr">
-    <div class="spotlight-track" id="spotlight-track">
-      {projects.map((p, i) => {
-        const v = vis(p.slug);
-        return (
-          <div class={`spotlight-slide${i === 0 ? ' is-active' : ''}`} data-index={i} aria-hidden={i !== 0 ? 'true' : 'false'}>
-            <div class="spotlight-bg" style={`background: ${v.gradient};`} />
-            <div class="spotlight-inner">
-              <div class="spotlight-text">
-                <span class="spotlight-badge" data-status={p.data.project_status}>{p.data.project_status}</span>
-                <h2 class="spotlight-title" set:html={brandify(p.data.project_name)} />
-                <p class="spotlight-desc">{p.data.tagline}</p>
-                <a href={`/projects/${p.slug}/`} class="spotlight-cta" style={`--cta-color: ${v.accent};`}>
-                  Explore project →
-                </a>
-              </div>
-              <div class="spotlight-media" aria-hidden="true" data-media={v.mediaType} style={`--accent: ${v.accent};`}>
-                {v.mediaType === 'video' && (
-                  <video class="spotlight-video" autoplay loop muted playsinline>
-                    <source src="/videos/streammesh-demo.webm" type="video/webm" />
-                  </video>
-                )}
-                {v.mediaType === 'cards' && (
-                  <div class="spotlight-cards">
-                    <div class="card card-1">A<br/>♠</div>
-                    <div class="card card-2">K<br/>♥</div>
-                    <div class="card card-3">Q<br/>♦</div>
-                    <div class="card card-4">J<br/>♣</div>
-                  </div>
-                )}
-                {v.mediaType === 'typewriter' && (
-                  <div class="spotlight-typewriter">
-                    <span class="tw-line">Chapter 1: The Signal</span>
-                    <span class="tw-line">Draft · 2,847 words</span>
-                    <span class="tw-line">Stage: copyedit</span>
-                    <span class="tw-cursor">▋</span>
-                  </div>
-                )}
-                {v.mediaType === 'scanlines' && (
-                  <div class="spotlight-scanlines">
-                    <div class="sl-panel sl-1" />
-                    <div class="sl-panel sl-2" />
-                    <div class="sl-panel sl-3" />
-                    <div class="sl-panel sl-4" />
-                    <div class="sl-sweep" />
-                  </div>
-                )}
-                {v.mediaType === 'dragon' && (
-                  <div class="spotlight-dragon">
-                    <img src="/brand/logo-main.png" alt="" class="dragon-img" />
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-    <div class="spotlight-controls">
-      <button class="spotlight-arrow" id="spotlight-prev" aria-label="Previous project">‹</button>
-      <div class="spotlight-dots" id="spotlight-dots" role="tablist">
-        {projects.map((p, i) => (
-          <button
-            class={`spotlight-dot${i === 0 ? ' is-active' : ''}`}
-            data-index={i}
-            role="tab"
-            aria-label={p.data.project_name}
-            aria-selected={i === 0 ? 'true' : 'false'}
-          />
-        ))}
-      </div>
-      <button class="spotlight-arrow" id="spotlight-next" aria-label="Next project">›</button>
-    </div>
+  <section class="proof wrap">
+    <a href={press} class="proof-card">
+      <span class="proof-num">0 of 6</span>
+      <span class="proof-text">fixes my writer agent claimed had actually landed. My review agents were approving its notes, not the manuscript. Verification gates fixed it, and two novels shipped. <span class="more">How I caught it →</span></span>
+    </a>
   </section>
 
-  <!-- Overview stats strip -->
-  <div class="overview-strip">
-    <div class="overview-inner">
-      <div class="overview-stat">
-        <span class="overview-value">{projects.length}</span>
-        <span class="overview-label">active projects</span>
+  <section id="work" class="work wrap">
+    <span class="label">Featured work</span>
+    <article class="feature">
+      <div class="feature-main">
+        <span class="label label--violet">Agent platform</span>
+        <h2>Coordinating agents through files, without corrupting state</h2>
+        <p>A custom harness where agents hand work to each other through the filesystem and an append-only log. What running it taught me:</p>
+        <ul>
+          <li><strong>A claimed fix isn't a confirmed fix.</strong> Reviewers have to check the work, not the summary of it.</li>
+          <li><strong>Instrument first.</strong> I logged everything and still couldn't explain three hangs.</li>
+          <li><strong>Session limits belong in the harness,</strong> not in a convention agents are trusted to follow.</li>
+        </ul>
+        <a href={platform} class="feature-link">Read the write-up →</a>
       </div>
-      <span class="overview-sep">·</span>
-      <div class="overview-stat">
-        <span class="overview-value">22</span>
-        <span class="overview-label">specialized agents</span>
+      <div class="feature-side feature-side--log">
+        <span class="log-cap">state-log.md · one line per transition</span>
+        <div class="log-row"><span class="log-dot">●</span><span>commissioned</span></div>
+        <div class="log-row"><span class="log-dot">●</span><span>drafted</span></div>
+        <div class="log-row"><span class="log-dot log-dot--amber">●</span><span>skeptic critique → kicked back</span></div>
+        <div class="log-row"><span class="log-dot">●</span><span>revised</span></div>
+        <div class="log-row"><span class="log-dot">●</span><span>fact-checked</span></div>
+        <div class="log-row"><span class="log-dot">●</span><span>copy-edited</span></div>
+        <div class="log-row"><span class="log-dot">●</span><span>staged for review</span></div>
+        <span class="log-cap">Any agent can read the log. None can rewrite another's line.</span>
       </div>
-      <span class="overview-sep">·</span>
-      <div class="overview-stat">
-        <span class="overview-value">2</span>
-        <span class="overview-label">books shipped</span>
+    </article>
+    <article class="feature">
+      <div class="feature-main">
+        <span class="label label--violet">Press Workshop</span>
+        <h2>Can an agent pipeline write a publish-ready novel?</h2>
+        <p>One context window can't hold 300 pages, so each agent owns one stage and reads from disk. The first finished draft looked done; it wasn't. Verification gates closed the loop, and two books shipped.</p>
+        <a href={press} class="feature-link">How the pipeline works →</a>
       </div>
-      <span class="overview-sep">·</span>
-      <div class="overview-stat">
-        <span class="overview-value">~170k</span>
-        <span class="overview-label">words of fiction</span>
+      <div class="feature-side">
+        <div class="book">
+          <span class="book-kind">Literary thriller · 85,013 words</span>
+          <strong class="book-name">Winters Bay</strong>
+          <a href={press}>Read the epub</a>
+        </div>
+        <div class="book">
+          <span class="book-kind">Contemporary romance · 81,141 words</span>
+          <strong class="book-name">Mountain Haven</strong>
+          <a href={press}>Read the epub</a>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Project cards reel -->
-  <section class="reel">
-    <div class="reel-inner">
-      <div class="reel-header">
-        <img src="/brand/logo-compact-color-nobg.png" alt="" class="reel-logo" width="23" height="23" />
-        <span class="reel-label">Active projects</span>
-        <a href="/projects/" class="reel-all">All →</a>
-      </div>
-      <div class="reel-track">
-        {projects.map(p => {
-          const v = vis(p.slug);
-          return (
-            <a href={`/projects/${p.slug}/`} class="reel-card">
-              <div class="reel-card-visual" style={`background: ${v.gradient};`}>
-                <span class="reel-card-glyph" style={`color: ${v.accent};`}>{v.glyph}</span>
-              </div>
-              <div class="reel-card-body">
-                <span class="reel-card-status" data-status={p.data.project_status}>{p.data.project_status}</span>
-                <h3 class="reel-card-name" set:html={brandify(p.data.project_name)} />
-                <p class="reel-card-tag">{p.data.tagline}</p>
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- About teaser -->
-  <section class="essay-preview" style="padding: 4rem 0 5rem; background: var(--ink-void); border-top: 1px solid var(--ink-rule); position: relative; z-index: 2;">
-    <article class="essay-inner">
-      <div class="essay-meta">
-        <span>About this workshop</span>
-        <span class="sep">·</span>
-        <span><a href="/about/" style="color: var(--parchment-faded);">Read more →</a></span>
-      </div>
-      {WhoamiContent ? (
-        <div class="essay-body" style="font-size: 1.075rem; line-height: 1.7; color: var(--parchment);"><WhoamiContent /></div>
-      ) : (
-        <p style="font-size: 1.075rem; line-height: 1.7; color: var(--parchment);">Magech is Rishi Samani's public workshop — editorial essays, research notes, and project writeups on the parts of AI and software the industry isn't talking about. The work is produced by an editorial desk of Magech agents and reviewed by Rishi before anything ships.</p>
-      )}
     </article>
   </section>
+
+  <section class="small-work wrap">
+    <span class="label">Smaller experiments</span>
+    <div class="small-grid">
+      {smaller.map((p) => (
+        <a href={`/projects/${p.slug}/`} class="small-card">
+          <strong>{p.data.project_name}</strong>
+          <span>{p.data.tagline}</span>
+        </a>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
-
-<script>
-(function () {
-  const track = document.getElementById('spotlight-track');
-  if (!track) return;
-
-  const slides = Array.from(track.querySelectorAll('.spotlight-slide'));
-  const dots   = Array.from(document.querySelectorAll('.spotlight-dot'));
-  let current  = 0;
-  let timer: ReturnType<typeof setInterval> | null = null;
-
-  function resetAnimations(slide: Element) {
-    const media = slide.querySelector('.spotlight-media');
-    if (!media) return;
-    // Video: restart without cloning — cloning causes a visible flash frame
-    const video = media.querySelector('video');
-    if (video) {
-      (video as HTMLVideoElement).currentTime = 0;
-      (video as HTMLVideoElement).play().catch(() => {});
-      return;
-    }
-    // CSS-animated panels: clone to re-trigger animations
-    const clone = media.cloneNode(true) as Element;
-    media.parentNode?.replaceChild(clone, media);
-  }
-
-  function goTo(n: number) {
-    slides[current].classList.remove('is-active');
-    slides[current].setAttribute('aria-hidden', 'true');
-    dots[current].classList.remove('is-active');
-    dots[current].setAttribute('aria-selected', 'false');
-    current = ((n % slides.length) + slides.length) % slides.length;
-    slides[current].classList.add('is-active');
-    slides[current].setAttribute('aria-hidden', 'false');
-    dots[current].classList.add('is-active');
-    dots[current].setAttribute('aria-selected', 'true');
-    resetAnimations(slides[current]);
-  }
-
-  function startTimer() {
-    timer = setInterval(() => goTo(current + 1), 7000);
-  }
-  function stopTimer() {
-    if (timer) { clearInterval(timer); timer = null; }
-  }
-
-  startTimer();
-
-  // Pause on hover
-  track.addEventListener('mouseenter', stopTimer);
-  track.addEventListener('mouseleave', startTimer);
-
-  // Dot clicks
-  dots.forEach((d, i) => {
-    d.addEventListener('click', () => { stopTimer(); goTo(i); startTimer(); });
-  });
-
-  // Arrow buttons
-  document.getElementById('spotlight-prev')?.addEventListener('click', () => { stopTimer(); goTo(current - 1); startTimer(); });
-  document.getElementById('spotlight-next')?.addEventListener('click', () => { stopTimer(); goTo(current + 1); startTimer(); });
-})();
-</script>

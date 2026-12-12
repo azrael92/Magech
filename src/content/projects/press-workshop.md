@@ -101,24 +101,24 @@ Two books shipped. Read both below.
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: #9d8fd0;
+  color: #8B7CF6;
 }
 .book-words {
   font-family: 'JetBrains Mono', 'Menlo', monospace;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #7a7060;
+  color: #B4B9C2;
 }
 .book-title {
   font-size: 1.35rem;
-  color: #faf3e0;
+  color: #E8EAED;
   margin: 0;
   line-height: 1.2;
 }
 .book-blurb {
   font-size: 0.88rem;
-  color: #8c8270;
+  color: #B4B9C2;
   line-height: 1.6;
   flex: 1;
   margin: 0;
@@ -132,7 +132,7 @@ Two books shipped. Read both below.
   border: 1px solid rgba(122, 108, 176, 0.25);
   box-shadow: inset 0 1px 0 rgba(157, 143, 208, 0.08);
   border-radius: 5px;
-  color: #9d8fd0;
+  color: #8B7CF6;
   font-size: 0.8rem;
   font-family: 'JetBrains Mono', 'Menlo', monospace;
   letter-spacing: 0.06em;
@@ -142,7 +142,7 @@ Two books shipped. Read both below.
 }
 .epub-open-btn:hover {
   background: rgba(74, 58, 111, 0.5);
-  color: #c4b8e8;
+  color: #B3A8FF;
 }
 
 /* Modal */
@@ -168,7 +168,7 @@ Two books shipped. Read both below.
   z-index: 1;
   width: min(900px, 94vw);
   height: min(88vh, 820px);
-  background: #0f0d0b;
+  background: #0B0D12;
   border: 1px solid rgba(250, 243, 224, 0.10);
   box-shadow: inset 0 1px 0 rgba(250, 243, 224, 0.07),
               0 32px 80px rgba(0, 0, 0, 0.7);
@@ -196,12 +196,12 @@ Two books shipped. Read both below.
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #4a4439;
+  color: #B4B9C2;
 }
 #epub-modal-close {
   background: none;
   border: none;
-  color: #4a4439;
+  color: #B4B9C2;
   font-size: 0.85rem;
   cursor: pointer;
   padding: 0.25rem 0.4rem;
@@ -209,7 +209,7 @@ Two books shipped. Read both below.
   line-height: 1;
   transition: color 0.15s;
 }
-#epub-modal-close:hover { color: #faf3e0; }
+#epub-modal-close:hover { color: #E8EAED; }
 #epub-modal-toolbar {
   display: flex;
   align-items: center;
@@ -223,7 +223,7 @@ Two books shipped. Read both below.
 .epub-nav-btn {
   background: rgba(74, 58, 111, 0.25);
   border: 1px solid rgba(122, 108, 176, 0.2);
-  color: #9d8fd0;
+  color: #8B7CF6;
   padding: 0.3rem 0.75rem;
   border-radius: 4px;
   cursor: pointer;
@@ -232,11 +232,11 @@ Two books shipped. Read both below.
   transition: background 0.15s, color 0.15s;
   flex-shrink: 0;
 }
-.epub-nav-btn:hover { background: rgba(74, 58, 111, 0.45); color: #c4b8e8; }
+.epub-nav-btn:hover { background: rgba(74, 58, 111, 0.45); color: #B3A8FF; }
 .epub-nav-btn:disabled { opacity: 0.3; cursor: default; }
 #epub-progress {
   font-size: 0.72rem;
-  color: #4a4439;
+  color: #B4B9C2;
   font-family: 'JetBrains Mono', 'Menlo', monospace;
   flex: 1;
   text-align: center;
@@ -256,8 +256,8 @@ Two books shipped. Read both below.
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0908;
-  color: #4a4439;
+  background: #07080C;
+  color: #B4B9C2;
   font-size: 0.85rem;
   font-family: 'JetBrains Mono', 'Menlo', monospace;
   letter-spacing: 0.12em;
@@ -270,8 +270,8 @@ Two books shipped. Read both below.
   display: none;
   align-items: center;
   justify-content: center;
-  background: #0a0908;
-  color: #9d8fd0;
+  background: #07080C;
+  color: #8B7CF6;
   font-size: 0.9rem;
   text-align: center;
   padding: 2rem;
@@ -356,19 +356,19 @@ function openEpub(file, title) {
     currentRendition = rendition;
 
     rendition.themes.register('dark', {
-      'html': { 'background': '#0a0908 !important', 'color': '#faf3e0 !important' },
+      'html': { 'background': '#07080C !important', 'color': '#E8EAED !important' },
       'body': {
-        'background': '#0a0908 !important',
-        'color': '#faf3e0 !important',
+        'background': '#07080C !important',
+        'color': '#E8EAED !important',
         'font-family': 'Georgia, serif !important',
         'line-height': '1.72 !important',
         'padding': '2rem 2.5rem !important',
         'max-width': '680px',
         'margin': '0 auto !important',
       },
-      'p':          { 'color': '#e8dfc8 !important', 'margin-bottom': '1.1em !important' },
-      'h1, h2, h3': { 'color': '#faf3e0 !important', 'margin-top': '1.8em !important' },
-      'a':          { 'color': '#9d8fd0 !important' },
+      'p':          { 'color': '#E8EAED !important', 'margin-bottom': '1.1em !important' },
+      'h1, h2, h3': { 'color': '#E8EAED !important', 'margin-top': '1.8em !important' },
+      'a':          { 'color': '#8B7CF6 !important' },
     });
     rendition.themes.select('dark');
 
