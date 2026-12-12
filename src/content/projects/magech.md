@@ -67,7 +67,7 @@ At the time, six agents ran on Claude Opus 4.6: Architect, Ghost, Mirror, and Le
 
 ### The harness
 
-Tool-using agents need real tool loops and persistent session state. In early 2026 I could not get both without significant overhead, so I built a custom harness that handled both, along with session continuity and identity injection at startup.
+Tool-using agents need real tool loops and persistent session state. In early 2026 I could not get both without significant overhead, so I built a custom harness that handled both, along with session continuity and identity injection at startup. A cleaned copy of the code is on GitHub: [azrael92/agent-harness](https://github.com/azrael92/agent-harness).
 
 A 13-test contract suite (`verify-assumptions.sh`) ran on every container restart to catch breakage in the behaviors the harness depended on.
 
