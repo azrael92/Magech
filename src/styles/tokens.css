@@ -17,6 +17,7 @@
   --violet:  #8B7CF6;   /* links, "mag", the sigil */
   --violet-bright: #B3A8FF;
   --amber:   #F2B84B;   /* proof numbers, "what broke" */
+  --seal-pad: #F2B84B;  /* the three pads on the seal */
 
   /* ---------- ALIASES (old names) ---------- */
   --ink-void:        var(--well);
@@ -145,3 +146,22 @@ code {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- LIGHT MODE ----------
+   Paper, Ink, deep Violet and deep Amber come from the brand sheet.
+   Amber text is darker than the sheet's pad amber so it stays readable on Paper. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --night:   #F5F6F3;
+  --surface: #FFFFFF;
+  --well:    #ECEEE9;
+  --line:    #D5D8D2;
+  --mist:    #16181B;
+  --prose:   #2E3238;
+  --fog:     #565B64;
+  --violet:  #6D5BD0;
+  --violet-bright: #4F3FB0;
+  --amber:   #946200;
+  --seal-pad: #D99A2B;
+}
+:root { color-scheme: dark; }

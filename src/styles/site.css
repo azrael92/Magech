@@ -437,3 +437,21 @@
   .proof-card { padding: 1.5rem; }
   .about { padding-block: 3.5rem 4rem; }
 }
+
+/* ---------- THEME TOGGLE ---------- */
+.theme-toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--fog);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--mist); border-color: var(--violet); }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: none; }

@@ -81,10 +81,10 @@ Two books shipped. Read both below.
   max-width: 600px;
 }
 .book-card {
-  background: rgba(26, 23, 20, 0.7);
+  background: var(--surface);
   backdrop-filter: blur(20px) saturate(1.4);
-  border: 1px solid rgba(250, 243, 224, 0.08);
-  box-shadow: inset 0 1px 0 rgba(250, 243, 224, 0.06);
+  border: 1px solid var(--line);
+  box-shadow: none;
   border-radius: 10px;
   padding: 1.4rem 1.5rem 1.5rem;
   display: flex;
@@ -101,24 +101,24 @@ Two books shipped. Read both below.
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: #8B7CF6;
+  color: var(--violet);
 }
 .book-words {
   font-family: 'JetBrains Mono', 'Menlo', monospace;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #B4B9C2;
+  color: var(--fog);
 }
 .book-title {
   font-size: 1.35rem;
-  color: #E8EAED;
+  color: var(--mist);
   margin: 0;
   line-height: 1.2;
 }
 .book-blurb {
   font-size: 0.88rem;
-  color: #B4B9C2;
+  color: var(--fog);
   line-height: 1.6;
   flex: 1;
   margin: 0;
@@ -128,11 +128,11 @@ Two books shipped. Read both below.
   display: inline-block;
   margin-top: 0.75rem;
   padding: 0.5rem 1rem;
-  background: rgba(74, 58, 111, 0.3);
-  border: 1px solid rgba(122, 108, 176, 0.25);
-  box-shadow: inset 0 1px 0 rgba(157, 143, 208, 0.08);
+  background: transparent;
+  border: 1px solid var(--violet);
+  box-shadow: none;
   border-radius: 5px;
-  color: #8B7CF6;
+  color: var(--violet);
   font-size: 0.8rem;
   font-family: 'JetBrains Mono', 'Menlo', monospace;
   letter-spacing: 0.06em;
@@ -141,8 +141,8 @@ Two books shipped. Read both below.
   align-self: flex-start;
 }
 .epub-open-btn:hover {
-  background: rgba(74, 58, 111, 0.5);
-  color: #B3A8FF;
+  background: var(--well);
+  color: var(--violet-bright);
 }
 
 /* Modal */
