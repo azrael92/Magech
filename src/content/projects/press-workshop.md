@@ -13,8 +13,8 @@ last_updated: 2026-05-29T00:00:00Z
 tags: [fiction, amazon-kdp, multi-agent, publishing, pipeline, magech]
 project_name: Press Workshop
 project_status: active
-tagline: "Can a 7-agent crew generate, edit, and publish commercially viable novels? Two books shipped. Here's what we learned."
-problem: "Writing commercially viable long-form fiction requires consistent voice, structural discipline, and continuity tracking that breaks down fast in a single LLM context. Can you distribute that work across specialized agents without losing coherence — and does the output meet a commercial publishing bar?"
+tagline: "Can a 7-agent crew write, edit, and package publish-ready novels? Two books shipped. Here's what we learned."
+problem: "Writing publish-ready long-form fiction requires consistent voice, structural discipline, and continuity tracking that breaks down fast in a single LLM context. Can you distribute that work across specialized agents without losing coherence — and does the output meet a commercial publishing bar?"
 approach: "Seven agents, each owning one stage of the pipeline, reading and writing to disk rather than passing manuscripts through conversation. The disk-based workflow is what makes 80,000-word outputs possible. Coordination, editorial quality, and the gap between internal approval and commercial readiness were the problems that took the most iteration to close."
 stack: [OpenClaw, Anthropic SDK, Amazon KDP, Calibre, Discord, Python, Markdown]
 metrics:

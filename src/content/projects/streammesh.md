@@ -1,7 +1,7 @@
 ---
 title: StreamMESH
 slug: streammesh
-sort_order: 3
+sort_order: 4
 section: projects
 status: published
 authored_by: desk-projects-writer

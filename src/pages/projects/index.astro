@@ -6,7 +6,7 @@ const projects = (await getCollection('projects', ({ data }) => data.status === 
   .sort((a, b) => (a.data.sort_order ?? 99) - (b.data.sort_order ?? 99));
 const brandify = (name: string) => name.replace('MESH', '<span class="brand-accent">MESH</span>');
 ---
-<BaseLayout title="Projects · Magech" activeSection="projects">
+<BaseLayout title="Projects · Magech" description="The Magech build log — agent systems, ML pipelines, and experiments, each written up with what worked, what didn't, and what the build taught." activeSection="projects">
   <section class="index">
     <div class="index-inner">
       <div class="index-header">

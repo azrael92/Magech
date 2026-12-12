@@ -1,7 +1,7 @@
 ---
 title: The Felt
 slug: the-felt
-sort_order: 1
+sort_order: 3
 section: projects
 status: published
 authored_by: rishi

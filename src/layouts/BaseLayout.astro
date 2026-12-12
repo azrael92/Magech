@@ -11,6 +11,8 @@ const {
 } = Astro.props;
 import '../styles/tokens.css';
 import '../styles/site.css';
+/* Cloudflare Web Analytics site token; empty means no beacon in the page */
+const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 ---
 <!doctype html>
 <html lang="en" style="background:#12100e;color-scheme:dark;">
@@ -22,6 +24,16 @@ import '../styles/site.css';
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content={description} />
   <link rel="canonical" href={Astro.url.href} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Magech" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={Astro.url.href} />
+  <meta property="og:image" content={new URL('/brand/logo-main.png', Astro.site).href} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={new URL('/brand/logo-main.png', Astro.site).href} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,30..100&family=JetBrains+Mono:wght@400;500&display=swap" />
@@ -30,6 +42,7 @@ import '../styles/site.css';
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <title>{title}</title>
+  {beaconToken ? <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${beaconToken}"}`}></script> : null}
 </head>
 <body style="background:#12100e;background-color:#12100e;">
   <div class="ember"></div>
@@ -37,8 +50,8 @@ import '../styles/site.css';
   <nav class="nav">
     <div class="nav-inner">
       <a href="/" class="wordmark">
-        <img src="/brand/logo-main.png" alt="M" class="wordmark-logo" />
-        <span class="wordmark-text">ag<span class="accent">ech</span><span class="suffix">.ai</span></span>
+        <img src="/brand/logo-main.png" alt="" class="wordmark-logo" />
+        <span class="wordmark-text"><span class="sr-only">M</span>ag<span class="accent">ech</span><span class="suffix">.ai</span></span>
       </a>
       <div class="nav-links">
         <a href="/projects/" class={`nav-link${activeSection === 'projects' ? ' active' : ''}`}>Projects</a>

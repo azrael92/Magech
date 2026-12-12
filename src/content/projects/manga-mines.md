@@ -1,7 +1,7 @@
 ---
 title: MangaMines
 slug: manga-mines
-sort_order: 4
+sort_order: 5
 section: projects
 status: published
 authored_by: desk-projects-writer

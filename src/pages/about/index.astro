@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 const pieces = (await getCollection('about', ({ data }) => data.status === 'published'))
   .sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="About · Magech" activeSection="about">
+<BaseLayout title="About · Magech" description="Who runs Magech — Rishi Samani. Bioengineering degree, startup land, now a product manager. Testing AI without taking the magic for granted." activeSection="about">
   <section class="hero" style="padding: 5rem 0 2rem;">
     <div class="hero-inner">
       <p class="hero-eyebrow">About</p>
