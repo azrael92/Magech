@@ -8,14 +8,14 @@ authored_by: rishi
 reviewed_by: rishi
 created: 2026-05-20T20:30:00Z
 published: 2026-05-22T04:53:00Z
-revision: 4
+revision: 5
 last_updated: 2026-05-29T00:00:00Z
 tags: [fiction, amazon-kdp, multi-agent, publishing, pipeline, magech]
 project_name: Press Workshop
 project_status: active
 tagline: "Can a 7-agent crew write, edit, and package publish-ready novels? Two books shipped. Here's what we learned."
-problem: "Writing publish-ready long-form fiction requires consistent voice, structural discipline, and continuity tracking that breaks down fast in a single LLM context. Can you distribute that work across specialized agents without losing coherence — and does the output meet a commercial publishing bar?"
-approach: "Seven agents, each owning one stage of the pipeline, reading and writing to disk rather than passing manuscripts through conversation. The disk-based workflow is what makes 80,000-word outputs possible. Coordination, editorial quality, and the gap between internal approval and commercial readiness were the problems that took the most iteration to close."
+problem: "Writing publish-ready long-form fiction requires consistent voice, structural discipline, and continuity tracking, and all three slip when one model writes a whole novel in a single long session. Can you distribute that work across specialized agents without losing coherence — and does the output meet a commercial publishing bar?"
+approach: "Seven agents, each owning one stage of the pipeline, reading and writing to disk rather than passing manuscripts through conversation. Working from files on disk keeps each step small enough to check. Coordination, editorial quality, and the gap between internal approval and commercial readiness were the problems that took the most iteration to close."
 stack: [OpenClaw, Anthropic SDK, Amazon KDP, Calibre, Discord, Python, Markdown]
 metrics:
   - label: "POC novel"
@@ -27,7 +27,7 @@ metrics:
 postmortem_notes: null
 ---
 
-A single LLM context window breaks at novel length. At 80,000 words, continuity fails and voice drifts — not because the model can't write, but because it can't hold 300 pages in context at once. The question was whether a multi-agent pipeline, with each agent owning one stage and reading from disk rather than conversation, could produce fiction good enough to publish and sell on Amazon KDP.
+A novel fits in a model's context window. Writing one well in a single session is a different problem: over 80,000 words the voice drifts and continuity slips, and nobody checks the work along the way. The question was whether a multi-agent pipeline, with each agent owning one stage and reading from disk rather than conversation, could produce fiction good enough to publish and sell on Amazon KDP.
 
 Two books shipped. Read both below.
 
@@ -413,9 +413,9 @@ btnNext.addEventListener('click', () => currentRendition && currentRendition.nex
 
 ## How it works
 
-Seven agents, one stage each. Disk-based handoffs — no agent ever holds the full manuscript in context.
+Seven agents, one stage each. Handoffs go through files on disk, so each agent works on a small, checkable piece of the manuscript.
 
-**Radar** surfaces genre trends, pitches concepts. **Architect** builds the complete structural blueprint before Ghost writes a word: chapter-by-chapter outline, character profiles, series bible. **Ghost** writes the manuscript in batches of 3–5 chapters, resetting context between batches — the disk-read-from-outline pattern is what makes 80,000 words possible. **Mirror** runs developmental and line edits file by file. **Lens** polishes: AI pattern elimination, final grammar. **Press** packages for KDP — metadata, blurb variants, front/back matter. **Shelf** maintains continuity state throughout: character tracker, timeline, unresolved threads.
+**Radar** surfaces genre trends, pitches concepts. **Architect** builds the complete structural blueprint before Ghost writes a word: chapter-by-chapter outline, character profiles, series bible. **Ghost** writes the manuscript in batches of 3–5 chapters, resetting context between batches and re-reading the outline from disk each time, which keeps the voice and plot anchored across 80,000 words. **Mirror** runs developmental and line edits file by file. **Lens** polishes: AI pattern elimination, final grammar. **Press** packages for KDP — metadata, blurb variants, front/back matter. **Shelf** maintains continuity state throughout: character tracker, timeline, unresolved threads.
 
 ## What broke in the POC
 
