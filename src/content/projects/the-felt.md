@@ -11,7 +11,7 @@ published: 2026-05-26T00:00:00Z
 revision: 2
 tags: [poker, probability, pedagogy, training, websocket, ai-agents, glicko]
 project_name: The Felt
-project_status: active
+project_status: shipped
 tagline: "Hold'em probability trainer built like a flight simulator — unlocks one control axis at a time until pot odds, EV, and exploits are reflexes"
 problem: "Most poker trainers either teach abstract math without applying it or simulate full games without scaffolding the math. The student is either bored or overwhelmed. Neither produces a player who can compute and decide in 5 seconds at the table."
 approach: "Mirror how helicopter pilots are taught: control one axis while the simulator handles the others, then unlock the next axis. Eight stages — hand reading → outs → rule of 2&4 → pot odds → EV → position → ranges → archetypes → exploits — each gated by an adaptive-frequency quiz that tightens when the student slips and relaxes when they're consistent. Live decisions count toward mastery so the simulator doubles as a practice ground."

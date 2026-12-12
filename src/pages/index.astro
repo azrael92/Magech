@@ -27,7 +27,7 @@ const press = '/projects/press-workshop/';
   <section class="proof wrap">
     <a href={press} class="proof-card">
       <span class="proof-num">0 of 6</span>
-      <span class="proof-text">fixes my writer agent claimed had actually landed. My review agents were approving its notes, not the manuscript. Verification gates fixed it, and two novels shipped. <span class="more">How I caught it →</span></span>
+      <span class="proof-text">fixes my writer agent claimed had actually landed. My review agents were approving its notes, not the manuscript. Verification gates fixed it, and the next two novels came out clean. <span class="more">How I caught it →</span></span>
     </a>
   </section>
 
@@ -40,7 +40,7 @@ const press = '/projects/press-workshop/';
         <p>A custom harness where agents hand work to each other through the filesystem and an append-only log. What running it taught me:</p>
         <ul>
           <li><strong>A claimed fix isn't a confirmed fix.</strong> Reviewers have to check the work, not the summary of it.</li>
-          <li><strong>Instrument first.</strong> I logged everything and still couldn't explain three hangs.</li>
+          <li><strong>Fewer agents.</strong> I ran 22 personas where a handful would have done the work.</li>
           <li><strong>Session limits belong in the harness,</strong> not in a convention agents are trusted to follow.</li>
         </ul>
         <a href={platform} class="feature-link">Read the write-up →</a>
@@ -61,7 +61,7 @@ const press = '/projects/press-workshop/';
       <div class="feature-main">
         <span class="label label--violet">Press Workshop</span>
         <h2>Can an agent pipeline write a publish-ready novel?</h2>
-        <p>A model can hold a whole novel in context, but one long session lets voice and continuity drift. So each agent owns one stage and works from files on disk. The first finished draft looked done; it wasn't. Verification gates closed the loop, and two books shipped.</p>
+        <p>A model can hold a whole novel in context, but one long session lets voice and continuity drift. So each agent owns one stage and works from files on disk. The first finished draft looked done; it wasn't. Verification gates closed the loop, and two books got finished.</p>
         <a href={press} class="feature-link">How the pipeline works →</a>
       </div>
       <div class="feature-side">
@@ -80,7 +80,7 @@ const press = '/projects/press-workshop/';
   </section>
 
   <section class="small-work wrap">
-    <span class="label">Smaller experiments</span>
+    <span class="label">Side projects</span>
     <div class="small-grid">
       {smaller.map((p) => (
         <a href={`/projects/${p.slug}/`} class="small-card">

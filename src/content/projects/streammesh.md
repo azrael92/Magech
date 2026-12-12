@@ -25,6 +25,8 @@ postmortem_notes: null
 
 The way most people watch streaming video is a compromise. They want to watch two things at once—a game and a stream, two episodes of different shows, a live event and a replay—and they end up with two browser windows in a layout that requires constant manual adjustment, breaks every time a tab becomes active, and resets completely on every session.
 
+The case that started it was Twitch. When a team plays, every player streams their own point of view, and you can only watch one of them at a time.
+
 The platforms won't fix this. For each platform, the viewer being on their screen and only their screen is the point. Multi-stream viewing, by definition, means sharing screen time with a competitor.
 
 StreamMESH starts from a different premise: the viewer's screen belongs to the viewer.

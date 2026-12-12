@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 
 const projects = (await getCollection('projects', ({ data }) => data.status === 'published'))
   .sort((a, b) => (a.data.sort_order ?? 99) - (b.data.sort_order ?? 99));
+const statusLabel = { active: 'ACTIVE', shipped: 'LIVE DEMO', dormant: 'PAUSED', postmortem: 'SHELVED' };
 ---
 <BaseLayout title="Writing · Magech" description="Write-ups of what I built: agent systems, ML pipelines and experiments, each with what worked, what broke, and what I'd do differently." activeSection="projects">
   <section class="index">
@@ -15,7 +16,7 @@ const projects = (await getCollection('projects', ({ data }) => data.status === 
       <div class="index-grid">
         {projects.map((p) => (
           <a href={`/projects/${p.slug}/`} class="index-card">
-            <div class="card-num">{p.data.project_status.toUpperCase()}</div>
+            <div class="card-num">{statusLabel[p.data.project_status]}</div>
             <h3 class="card-title">{p.data.headline ?? p.data.project_name}</h3>
             <p class="card-desc">{p.data.tagline}</p>
             <div class="card-meta">{p.data.stack.slice(0, 4).join(' · ')}</div>

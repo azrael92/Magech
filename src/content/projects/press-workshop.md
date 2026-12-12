@@ -8,18 +8,18 @@ authored_by: rishi
 reviewed_by: rishi
 created: 2026-05-20T20:30:00Z
 published: 2026-05-22T04:53:00Z
-revision: 5
+revision: 6
 last_updated: 2026-05-29T00:00:00Z
 tags: [fiction, amazon-kdp, multi-agent, publishing, pipeline, magech]
 project_name: Press Workshop
-project_status: active
-tagline: "Can a 7-agent crew write, edit, and package publish-ready novels? Two books shipped. Here's what we learned."
+project_status: dormant
+tagline: "Can a 7-agent crew write, edit, and package a publish-ready novel? Two books finished. Here's what I learned."
 problem: "Writing publish-ready long-form fiction requires consistent voice, structural discipline, and continuity tracking, and all three slip when one model writes a whole novel in a single long session. Can you distribute that work across specialized agents without losing coherence — and does the output meet a commercial publishing bar?"
 approach: "Seven agents, each owning one stage of the pipeline, reading and writing to disk rather than passing manuscripts through conversation. Working from files on disk keeps each step small enough to check. Coordination, editorial quality, and the gap between internal approval and commercial readiness were the problems that took the most iteration to close."
 stack: [OpenClaw, Anthropic SDK, Amazon KDP, Calibre, Discord, Python, Markdown]
 metrics:
   - label: "POC novel"
-    value: "~80k words · 5 publisher rounds · archived"
+    value: "~80k words · 5 outside-review rounds · archived"
   - label: "Winters Bay"
     value: "85,013 words · literary thriller · packaged"
   - label: "Mountain Haven"
@@ -29,7 +29,7 @@ postmortem_notes: null
 
 A novel fits in a model's context window. Writing one well in a single session is a different problem: over 80,000 words the voice drifts and continuity slips, and nobody checks the work along the way. The question was whether a multi-agent pipeline, with each agent owning one stage and reading from disk rather than conversation, could produce fiction good enough to publish and sell on Amazon KDP.
 
-Two books shipped. Read both below.
+Two books finished. Read both below.
 
 <div class="book-shelf">
   <div class="book-card">
@@ -419,11 +419,11 @@ Seven agents, one stage each. Handoffs go through files on disk, so each agent w
 
 ## What broke in the POC
 
-*Everything She Forgot* (~80k words) completed the full pipeline, then went through five publisher rounds. Verdict: "conditional yes — 2–3 passes from ready." Two failures surfaced.
+*Everything She Forgot* (~80k words) completed the full pipeline, then went through five rounds of outside review. There was no human publisher: I gave the manuscript to several different models outside the pipeline and asked each for a publisher's verdict. The verdict: "conditional yes — 2–3 passes from ready." Two failures surfaced.
 
 **Handoff failure.** Ghost announcing "handed off to Mirror" was text describing intent. Mirror's session had no access to it. Every pipeline transition required a manual ping — not once, every round, every transition. Fix: `sessions_send` now delivers handoffs directly to the receiving agent with revision summary and changed files. Manual ping is the fallback, not the mechanism.
 
-**Verification gap.** Round 4: Mirror and Lens assessed the manuscript as "succeeds brilliantly." Publisher response: "NOT READY AS-IS." Of 6 fixes Ghost claimed, the publisher confirmed 0 resolved. Mirror was approving revision *notes*, not verifying the manuscript. Fix: verification gates now require Mirror to grep the manuscript files for any term Ghost claimed to remove. Claimed fix ≠ confirmed fix. The editorial bar was also recalibrated against senior developmental editor standards — the previous bar was too lenient for commercial publishing.
+**Verification gap.** Round 4: Mirror and Lens assessed the manuscript as "succeeds brilliantly." The outside review: "NOT READY AS-IS." Of 6 fixes Ghost claimed, it confirmed 0 resolved. Mirror was approving revision *notes*, not verifying the manuscript. Fix: verification gates now require Mirror to grep the manuscript files for any term Ghost claimed to remove. Claimed fix ≠ confirmed fix. The editorial bar was also recalibrated against senior developmental editor standards — the previous bar was too lenient for commercial publishing.
 
 ## Results
 
@@ -433,4 +433,4 @@ With those fixes in place:
 
 **Winters Bay** — 85,013 words, dual-POV literary thriller, 35 chapters. Mirror Grade A, clean Lens scan. No continuity failures across the full manuscript.
 
-The pipeline works. Whether readers buy the output is the open question, and it's the only one the market can answer.
+The pipeline works as a pipeline. I never put either book on sale, so whether readers would buy them is untested. The project is paused.

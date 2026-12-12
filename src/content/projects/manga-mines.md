@@ -12,7 +12,7 @@ revision: 2
 last_updated: 2026-05-29T00:00:00Z
 tags: [manga, computer-vision, clustering, embeddings, sqlite, docker, python]
 project_name: MangaMines
-project_status: active
+project_status: postmortem
 tagline: "Detect, embed, and cluster character appearances from manga at scale — building identity-resolved training data from the corpus itself"
 problem: "Character consistency is the central unsolved problem in generative manga. Training data that resolves character identities across a series doesn't exist in a queryable form—creating it by hand is infeasible at the scale of a long-running series."
 approach: "Mine it from existing work. Detect every character appearance in a series using a manga-specialized vision model, embed each crop, cluster embeddings into identity groups, and let a human label the result. The corpus becomes the data layer for downstream generative work."
@@ -76,9 +76,11 @@ Roughly: the top 20 clusters are clean enough to label directly. The next 100 re
 
 No scene or emotion tagging. The VLM path is wired up but CPU inference time makes it impractical on current hardware. No dialogue alignment—CBZ files are inventoried but the Japanese raw ↔ English translation pairing is deferred until identity resolution is solid. No generation. This is infrastructure for generation, not generation itself.
 
-## What's next
+## Why I stopped
 
-Label the 333 clusters from vol 111. Scale ingestion to more volumes (100+). Run retrieval queries against the corpus and validate recall before any generation work begins—"show me every panel where Sanji looks shocked" should return high-recall results. That validation is the honest test of whether the pipeline produces a corpus that's actually useful downstream.
+The pipeline was a means to something else. The real goal was translation. A writer working in one language gains a lot if their work can exist in two, and the hard part of translating something like Gintama from Japanese to English is context: who is speaking, to whom, in what register, with which running joke. Scene-level metadata would give a translation engine that context.
+
+The identity clustering worked well enough to keep going. The product did not hold up. Translation is bought on cost, and this approach needs authors to adopt a whole set of tools that tag their work as they write. High-effort tooling does not get adopted for a purchase people make on price. I shelved it.
 
 ## What I'd do differently
 

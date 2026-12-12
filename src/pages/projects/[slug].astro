@@ -13,9 +13,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await project.render();
 const meta = [project.data.project_name, 'Write-up'];
-const byline = project.data.published
-  ? `Rishi Samani · ${project.data.published.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`
-  : 'Rishi Samani';
+const byline = 'Rishi Samani';
 ---
 <ArticleLayout
   title={project.data.headline ?? project.data.project_name}
